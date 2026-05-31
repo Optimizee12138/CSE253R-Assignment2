@@ -1,0 +1,12 @@
+# Core
+torch>=2.0
+numpy
+tqdm
+
+# MIDI tokenization & I/O
+miditok>=3.0
+miditoolkit
+pretty_midi
+
+# Optional logging
+# wandb

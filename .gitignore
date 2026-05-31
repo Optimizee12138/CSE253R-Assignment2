@@ -1,0 +1,28 @@
+# Data and binaries
+data/
+maestro-v3.0.0/
+maestro-v3.0.0-midi.zip
+ass2.zip
+*.tar.gz
+*.zip
+
+# Model checkpoints (too large for GitHub)
+out/ckpt.pt
+*.pt
+*.pth
+
+# Generated MIDI samples (optional - remove these lines if you want to commit them)
+# samples/
+# markov_samples/
+# real_samples/
+# *.mid
+# *.midi
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+out/train_stdout.log
+out/*.log
