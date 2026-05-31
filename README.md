@@ -9,7 +9,6 @@ trained on the MAESTRO v3.0.0 dataset.
    tokenizes with REMI, writes `train.bin` / `val.bin` / `meta.pkl`.
 2. **`model.py`** — Decoder-only Transformer with RoPE (nanoGPT-style).
 3. **`train.py`** — Training loop with fp16, checkpoint resume, cosine LR schedule.
-   Designed for DataHub 1080 Ti, ~1.5-2 hours total wall-clock.
 4. **`generate.py`** — Sample MIDI from a trained checkpoint, multiple sampling configs.
 5. **`evaluate.py`** — Compute perplexity, pitch entropy, note density, n-gram repetition,
    compare Transformer vs Markov vs real samples.
@@ -18,9 +17,6 @@ trained on the MAESTRO v3.0.0 dataset.
 ## Usage on DataHub
 
 ```bash
-# After uploading train.bin/val.bin/meta.pkl from local
-cd ~/music_transformer
-
 # Session 1
 python markov_baseline.py --order 3 --generate 10
 python train.py --max_iters=20000   # checkpoints every 500 iters
@@ -33,6 +29,6 @@ python evaluate.py
 
 ## Hardware target
 
-- 1080 Ti (11GB), ~6-10 it/s expected
+- 1080 Ti (11GB), ~6-10 it/s expected, but 1.1 it/s in reality
 - 11M params, seq_len 512, batch 16, grad_accum 2
-- ~1.5 hours for 35k iters
+- ~9 hours for 35k iters
